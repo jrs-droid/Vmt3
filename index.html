@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Skyhouse — Quest 2 VR Mansion</title>
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.5.4/dist/aframe-extras.min.js"></script>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#10151c; color:#fff; }
+    #help { position:fixed; z-index:5; left:12px; right:12px; bottom:12px; padding:12px 14px;
+      background:rgba(8,13,20,.88); border:1px solid #52606f; border-radius:12px; font-size:14px; }
+    #help strong { color:#b9e5ff; }
+  </style>
+</head>
+<body>
+  <div id="help">
+    <strong>Tokyo Skyhouse</strong> · Quest 2 prototype<br>
+    Open in the Meta Quest Browser, enter VR, then use room-scale movement. Desktop: WASD + mouse.
+    If controller teleport is available, point at the floor and press the trigger.
+  </div>
+
+  <a-scene
+    background="color: #101b2a"
+    renderer="colorManagement: true; physicallyCorrectLights: true"
+    vr-mode-ui="enabled: true"
+    device-orientation-permission-ui="enabled: true">
+
+    <a-assets>
+      <a-mixin id="warmWood" material="color: #75513a; roughness: .72"></a-mixin>
+      <a-mixin id="darkFrame" material="color: #202a33; metalness: .55; roughness: .32"></a-mixin>
+      <a-mixin id="glass" material="color: #8dc9e8; opacity: .22; transparent: true; metalness: .15; roughness: .08"></a-mixin>
+    </a-assets>
+
+    <!-- Sky and distant Tokyo skyline -->
+    <a-sky color="#17283b"></a-sky>
+    <a-plane rotation="-90 0 0" width="200" height="200" color="#202a31" position="0 -0.08 0"></a-plane>
+    <a-entity id="city" position="0 0 -17">
+      <a-box position="-12 5 0" width="4" height="10" depth="3" color="#263b50"></a-box>
+      <a-box position="-7 8 1" width="3" height="16" depth="3" color="#314b62"></a-box>
+      <a-box position="-2 6 0" width="5" height="12" depth="4" color="#24394e"></a-box>
+      <a-box position="4 9 -1" width="4" height="18" depth="3" color="#344f66"></a-box>
+      <a-box position="9 5 1" width="5" height="10" depth="4" color="#293f55"></a-box>
+      <a-cone position="1 15 -1" radius-bottom="1.2" radius-top="0" height="4" color="#e36b42"></a-cone>
+      <a-cylinder position="1 11 -1" radius="0.18" height="5" color="#e36b42"></a-cylinder>
+      <a-entity position="0 0.2 2">
+        <a-text value="TOKYO" align="center" color="#d7eaff" width="12" position="0 1 0"></a-text>
+      </a-entity>
+    </a-entity>
+
+    <!-- Mansion shell: open front so the interior is easy to enter -->
+    <a-box position="0 3 -7" width="16" height="6" depth=".35" color="#e7e4dc"></a-box>
+    <a-box position="-7.8 3 -2" width=".35" height="6" depth="10" color="#e7e4dc"></a-box>
+    <a-box position="7.8 3 -2" width=".35" height="6" depth="10" color="#e7e4dc"></a-box>
+    <a-box position="0 5.9 -2" width="16" height=".3" depth="10" color="#343c43"></a-box>
+    <a-box position="0 .02 -2" width="16" height=".18" depth="10" color="#9a8066"></a-box>
+
+    <!-- Rear panoramic windows, mullions and city view -->
+    <a-box position="0 3 -6.78" width="14.8" height="4.8" depth=".08" color="#284354" opacity=".18"></a-box>
+    <a-box position="-4.9 3 -6.7" width=".12" height="5" depth=".16" color="#1c2933"></a-box>
+    <a-box position="0 3 -6.7" width=".12" height="5" depth=".16" color="#1c2933"></a-box>
+    <a-box position="4.9 3 -6.7" width=".12" height="5" depth=".16" color="#1c2933"></a-box>
+    <a-box position="0 3 -6.68" width="15" height=".12" depth=".16" color="#1c2933"></a-box>
+
+    <!-- Living area -->
+    <a-box position="0 .65 -3.1" width="5.2" height=".65" depth="1.4" color="#c9c2b6" radius="0.1"></a-box>
+    <a-box position="0 1.05 -3.75" width="5.2" height=".18" depth=".18" color="#e8e1d5"></a-box>
+    <a-box position="-2.25 .35 -3.1" width=".18" height=".7" depth="1.2" color="#8a725b"></a-box>
+    <a-box position="2.25 .35 -3.1" width=".18" height=".7" depth="1.2" color="#8a725b"></a-box>
+    <a-box position="0 .38 -1.25" width="2.5" height=".18" depth="1.1" color="#4d382b"></a-box>
+    <a-cylinder position="0 .5 -1.25" radius=".48" height=".08" color="#b89a72"></a-cylinder>
+    <a-box position="0 1.45 -6.45" width="2.4" height="1.1" depth=".12" color="#26343c"></a-box>
+    <a-box position="0 1.45 -6.36" width="2.15" height=".86" depth=".03" color="#14212c"></a-box>
+
+    <!-- Kitchen island on the left -->
+    <a-box position="-5.2 1 -2.1" width="3.4" height="1.8" depth="1.4" color="#ddd9d0"></a-box>
+    <a-box position="-5.2 1.95 -2.1" width="3.6" height=".16" depth="1.6" color="#343b40"></a-box>
+    <a-box position="-6.7 2.7 -5.2" width=".12" height="1.2" depth="2.5" color="#4b555b"></a-box>
+    <a-box position="-5.3 2.7 -5.2" width="2.8" height="1.2" depth=".12" color="#4b555b"></a-box>
+    <a-box position="-4 2.7 -5.2" width=".12" height="1.2" depth="2.5" color="#4b555b"></a-box>
+    <a-box position="-5.3 2.1 -5.2" width="2.8" height=".12" depth="2.5" color="#4b555b"></a-box>
+
+    <!-- Dining area -->
+    <a-box position="4.7 .85 -2.2" width="3.2" height=".16" depth="1.5" color="#63452f"></a-box>
+    <a-cylinder position="3.5 .4 -1.7" radius=".12" height=".8" color="#302a25"></a-cylinder>
+    <a-cylinder position="5.9 .4 -1.7" radius=".12" height=".8" color="#302a25"></a-cylinder>
+    <a-cylinder position="3.5 .4 -2.7" radius=".12" height=".8" color="#302a25"></a-cylinder>
+    <a-cylinder position="5.9 .4 -2.7" radius=".12" height=".8" color="#302a25"></a-cylinder>
+
+    <!-- Indoor garden and Japanese-inspired accents -->
+    <a-box position="6.4 .28 -5.4" width="1.8" height=".5" depth="1.5" color="#4a392b"></a-box>
+    <a-cylinder position="6.4 1.1 -5.4" radius=".1" height="1.5" color="#5b4935"></a-cylinder>
+    <a-sphere position="6.1 1.8 -5.4" radius=".55" color="#42634c"></a-sphere>
+    <a-sphere position="6.65 2 -5.4" radius=".48" color="#547b59"></a-sphere>
+    <a-sphere position="6.35 2.35 -5.4" radius=".38" color="#668b64"></a-sphere>
+
+    <!-- Lighting -->
+    <a-entity light="type: ambient; color: #dce8ff; intensity: .8"></a-entity>
+    <a-entity light="type: directional; color: #ffe0b5; intensity: 1.5" position="-3 8 4"></a-entity>
+    <a-entity light="type: point; color: #ffd49a; intensity: 1.2; distance: 9" position="0 4 -2"></a-entity>
+    <a-sphere position="0 5.45 -2" radius=".22" material="color: #ffe1a6; emissive: #ffcc80; emissiveIntensity: .8"></a-sphere>
+
+    <!-- Start position and desktop movement -->
+    <a-entity id="rig" position="0 0 3" movement-controls="speed: 0.15">
+      <a-entity camera position="0 1.65 0" look-controls wasd-controls>
+        <a-cursor color="#d9efff" fuse="false"></a-cursor>
+      </a-entity>
+      <a-entity laser-controls="hand: left"></a-entity>
+      <a-entity laser-controls="hand: right"></a-entity>
+    </a-entity>
+
+    <a-text value="TOKYO SKYHOUSE" position="0 3.7 -5.8" align="center" color="#f4eee4" width="5"></a-text>
+    <a-text value="A modern home above the city" position="0 3.25 -5.8" align="center" color="#c5d7e3" width="3"></a-text>
+  </a-scene>
+</body>
+</html>
